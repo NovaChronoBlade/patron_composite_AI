@@ -1,0 +1,46 @@
+@startuml diagrama_composite
+
+' Estilo del diagrama
+skinparam classAttributeIconSize 0
+skinparam style strictuml
+hide empty members
+
+' Definición de la clase abstracta (Componente)
+abstract class ComponenteMusical {
+  + nombre: str
+  + {abstract} tocar(): void
+  + {abstract} afinar(): void
+  + agregar(componente: ComponenteMusical): void
+  + eliminar(componente: ComponenteMusical): void
+}
+
+' Definición de la clase Hoja
+class Instrumento {
+  + tocar(): void
+  + afinar(): void
+}
+
+' Definición de la clase Compuesta
+class Grupo {
+  - _hijos: List<ComponenteMusical>
+  + agregar(componente: ComponenteMusical): void
+  + eliminar(componente: ComponenteMusical): void
+  + tocar(): void
+  + afinar(): void
+}
+
+' Banda es un tipo de Grupo
+class Banda {
+}
+
+
+' Relaciones entre las clases
+ComponenteMusical <|-- Instrumento
+ComponenteMusical <|-- Grupo
+Grupo <|-- Banda
+
+' Relación de composición: Un grupo contiene cero o más componentes musicales
+Grupo "1" o-- "0..*" ComponenteMusical
+
+
+@enduml
